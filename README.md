@@ -8,13 +8,13 @@
 
 The **Piloterr Hermès Scraper API** lets you extract public data from Hermès as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Hermès Product API** — Read a Hermès product page.
+- **Hermès Product API** — Hermès product API: read a Hermès product page from its URL, with name, SKU, color, price, availability, images and similar items.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Hermès Product API](#hermès-product-api) | `/v2/hermes/product` | 100 | Read a Hermès product page. |
+| [Hermès Product API](#hermès-product-api) | `/v2/hermes/product` | 100 | Hermès product API |
 
 ## Table of contents
 
@@ -44,7 +44,7 @@ pip install requests        # Python
 
 ## Hermès Product API
 
-Read a Hermès product page.
+Hermès product API: read a Hermès product page from its URL, with name, SKU, color, price, availability, images and similar items.
 
 `GET | POST https://api.piloterr.com/v2/hermes/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
