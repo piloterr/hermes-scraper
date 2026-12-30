@@ -5,4 +5,4 @@ set -euo pipefail
 
 curl -sS --fail-with-body -G "https://api.piloterr.com/v2/hermes/product" \
   -H "x-api-key: ${PILOTERR_API_KEY}" \
-  --data-urlencode query=https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK10/
+  --data-urlencode query=https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK55/

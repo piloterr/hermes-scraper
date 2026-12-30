@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/hermes/product")
-uri.query = URI.encode_www_form('query' => 'https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK10/')
+uri.query = URI.encode_www_form('query' => 'https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK55/')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

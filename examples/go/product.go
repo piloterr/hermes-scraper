@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK10/")
+	params.Set("query", "https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK55/")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/hermes/product?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

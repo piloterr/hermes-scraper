@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK10/");
+    "query=" + Uri.EscapeDataString("https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK55/");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/hermes/product?" + query);
 var body = await response.Content.ReadAsStringAsync();

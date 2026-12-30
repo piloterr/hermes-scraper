@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php product.php
 
 $params = http_build_query([
-    'query' => 'https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK10/',
+    'query' => 'https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK55/',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/hermes/product?' . $params);

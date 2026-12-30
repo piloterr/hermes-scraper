@@ -14,7 +14,7 @@ public class ProductExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK10/");
+        String query = "query=" + enc("https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK55/");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/hermes/product?" + query))

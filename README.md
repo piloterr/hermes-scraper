@@ -1,20 +1,20 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Hermès Scraper API by Piloterr – scrape Hermès data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hermes-scraper"><img src="images/banner.png" alt="Hermès Scraper API by Piloterr – scrape Hermès data as JSON" width="100%"></a>
 </p>
 
 # Hermès Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=hermes-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Hermès Scraper API** lets you extract public data from Hermès as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Hermès Product API** — Hermès product API: read a Hermès product page from its URL, with name, SKU, color, price, availability, images and similar items.
+- **Hermès Product API** — Read a hermes.com product page from its URL: name, reference, color, price, stock, pictures and related items as JSON.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Hermès Product API](#hermès-product-api) | `/v2/hermes/product` | 100 | Hermès product API |
+| [Hermès Product API](#hermès-product-api) | `/v2/hermes/product` | 100 | Read a hermes.com product page from its URL |
 
 ## Table of contents
 
@@ -30,7 +30,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=hermes-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -44,7 +44,7 @@ pip install requests        # Python
 
 ## Hermès Product API
 
-Hermès product API: read a Hermès product page from its URL, with name, SKU, color, price, availability, images and similar items.
+Read a hermes.com product page from its URL: name, reference, color, price, stock, pictures and related items as JSON.
 
 `GET | POST https://api.piloterr.com/v2/hermes/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -52,8 +52,8 @@ Hermès product API: read a Hermès product page from its URL, with name, SKU, c
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Hermès product URL on hermes.com containing /product/. The locale is in the path. |
-| `return_page_source` | boolean | — | Return the page HTML instead of the parsed product. |
+| `query` | string | ✅ | Full URL of a product page on hermes.com; its path contains /product/. The country and language are part of the path. |
+| `return_page_source` | boolean | — | When true, return the HTML of the product page in `result` instead of the parsed product. |
 
 ### Python example
 
@@ -66,7 +66,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/hermes/product",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK10/",
+        "query": "https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK55/",
     },
     timeout=120,
 )
@@ -89,10 +89,16 @@ type HermsProduct = {
   currency?: string;
   in_stock?: boolean;
   price_display?: string;
+  url?: string;
+  material?: string;
+  description?: string;
+  image?: string;
+  images?: string[];
+  similar?: Record<string, unknown>[];
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK10/",
+  "query": "https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK55/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/hermes/product?${params}`, {
@@ -113,7 +119,7 @@ POST https://api.piloterr.com/v2/hermes/product
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK10/"}
+{"query": "https://www.hermes.com/us/en/product/bastia-change-purse-H041054CK55/"}
 ```
 </details>
 
@@ -139,15 +145,21 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `sku` | string |  |
-| `name` | string |  |
-| `brand` | string |  |
-| `color` | string |  |
-| `price` | integer |  |
-| `currency` | string |  |
-| `in_stock` | boolean |  |
-| `price_display` | string |  |
+| `id` | string | Product reference (SKU, or MPN when the page has no SKU). |
+| `sku` | string | Same reference as id. |
+| `name` | string | Product name. |
+| `brand` | string | Always Hermès. |
+| `color` | string | Color given by the page, or null. |
+| `price` | integer | Price as a number, or null. |
+| `currency` | string | Currency code of the price. |
+| `in_stock` | boolean | True when the page declares the product in stock. |
+| `price_display` | string | Price written with its currency sign, or null. |
+| `url` | string | Address of the product page. |
+| `material` | string | Material given by the page, or null. |
+| `description` | string | Product text without HTML, or null. |
+| `image` | string | First picture URL, or null. |
+| `images` | string[] | All picture URLs. |
+| `similar` | object[] | Related products listed by the page: name and url. |
 
 ## Code examples in other languages
 
@@ -176,7 +188,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Hermès plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Hermès plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=hermes-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -192,7 +204,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/hermes/product` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/hermes/product` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=hermes-scraper) for plans.
 
 ### What data does the Hermès API return?
 
@@ -235,20 +247,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=hermes-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=hermes-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hermes-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=hermes-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Hermès is a trademark of its respective owner. This repository is not affiliated with or endorsed by Hermès. Examples are released under the MIT license.</sub>
